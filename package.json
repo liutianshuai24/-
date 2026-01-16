@@ -1,0 +1,24 @@
+{
+  "name": "children-literacy-poster-generator",
+  "version": "1.0.0",
+  "description": "儿童识字小报生成器 - 基于智谱AI和Nano Banana Pro",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": ["literacy", "poster", "ai", "children"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "pinyin-pro": "^3.18.0",
+    "zhipuai": "^1.0.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

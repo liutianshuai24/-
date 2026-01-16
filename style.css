@@ -1,0 +1,456 @@
+/* 儿童识字小报生成器 - 样式文件 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #FF6B6B;
+    --secondary-color: #4ECDC4;
+    --accent-color: #FFE66D;
+    --text-color: #2D3436;
+    --bg-color: #F7F9FC;
+    --card-bg: #FFFFFF;
+    --border-radius: 16px;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: var(--bg-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* 头部 */
+.header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* 主内容区 */
+.main-content {
+    padding: 30px 20px;
+}
+
+/* 表单区域 */
+.form-section {
+    margin-bottom: 20px;
+}
+
+/* API配置区域 */
+.api-config-section {
+    margin-bottom: 20px;
+}
+
+.api-config-toggle {
+    width: 100%;
+    padding: 12px 16px;
+    background: #F0F4F8;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.api-config-toggle:hover {
+    background: #E8F4F8;
+    border-color: var(--secondary-color);
+}
+
+.toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.toggle-icon.open {
+    transform: rotate(180deg);
+}
+
+.api-config-content {
+    margin-top: 15px;
+    padding: 20px;
+    background: #FFF8E1;
+    border-radius: 12px;
+    border: 2px solid #FFE082;
+}
+
+.api-config-content .form-group {
+    margin-bottom: 15px;
+}
+
+.api-config-content .form-group:last-child {
+    margin-bottom: 0;
+}
+
+.api-config-content small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #666;
+}
+
+.api-config-content small a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.api-config-content small a:hover {
+    text-decoration: underline;
+}
+
+.api-hint {
+    margin-top: 12px;
+    padding: 10px;
+    background: #E3F2FD;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1565C0;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+}
+
+.form-group input::placeholder {
+    color: #AAA;
+}
+
+/* 建议标签 */
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.suggestion-tag {
+    background: #E8F4F8;
+    color: #4A90A4;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.suggestion-tag:hover {
+    background: var(--secondary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* 生成按钮 */
+.btn-generate {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--primary-color), #FF8E53);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.btn-generate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+}
+
+.btn-generate:active {
+    transform: translateY(0);
+}
+
+.btn-generate:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-icon {
+    font-size: 20px;
+}
+
+/* 进度区域 */
+.progress-section {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.progress-spinner {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    border: 4px solid #E0E0E0;
+    border-top-color: var(--secondary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.progress-title {
+    font-size: 20px;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.progress-message {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #E0E0E0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    border-radius: 3px;
+    transition: width 0.3s ease;
+    animation: progress-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes progress-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* 结果区域 */
+.result-section {
+    text-align: center;
+}
+
+.result-title {
+    font-size: 24px;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.image-container {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.result-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+.result-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.btn-download,
+.btn-regenerate {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-download {
+    background: linear-gradient(135deg, var(--secondary-color), #44A08D);
+    color: white;
+}
+
+.btn-regenerate {
+    background: #E8F4F8;
+    color: #4A90A4;
+}
+
+.btn-download:hover,
+.btn-regenerate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 词汇展示 */
+.vocabulary-display {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    text-align: left;
+}
+
+.vocabulary-display h4 {
+    color: var(--text-color);
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.vocabulary-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.vocabulary-item {
+    background: #FFF8E1;
+    color: #F57F17;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+}
+
+/* 错误区域 */
+.error-section {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.error-container {
+    background: #FFEBEE;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.error-icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.error-title {
+    color: #C62828;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.error-message {
+    color: #D32F2F;
+    margin-bottom: 20px;
+}
+
+.btn-retry {
+    padding: 12px 30px;
+    background: #C62828;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-retry:hover {
+    background: #B71C1C;
+    transform: translateY(-2px);
+}
+
+/* 页脚 */
+.footer {
+    background: #F0F0F0;
+    padding: 15px 20px;
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+
+    .form-group input {
+        font-size: 14px;
+    }
+}
